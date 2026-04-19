@@ -1,0 +1,1030 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Membuat Sample API untuk Testing K6</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 3px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-block;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1.25em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(50, 48, 44, 1);
+}
+.highlight-gray {
+	color: rgba(115, 114, 110, 1);
+	fill: rgba(115, 114, 110, 1);
+}
+.highlight-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.highlight-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.highlight-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.highlight-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.highlight-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(205, 60, 58, 1);
+	fill: rgba(205, 60, 58, 1);
+}
+.highlight-default_background {
+	color: rgba(50, 48, 44, 1);
+}
+.highlight-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.highlight-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.highlight-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.highlight-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.highlight-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.highlight-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.highlight-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.highlight-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.highlight-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(115, 114, 110, 1);
+	fill: rgba(115, 114, 110, 1);
+}
+.block-color-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.block-color-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.block-color-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.block-color-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.block-color-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(205, 60, 58, 1);
+	fill: rgba(205, 60, 58, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.block-color-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.block-color-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.block-color-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.block-color-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.block-color-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.block-color-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.select-value-color-uiBlue { background-color: undefined; }
+.select-value-color-pink { background-color: rgba(225, 136, 179, 0.27); }
+.select-value-color-purple { background-color: rgba(168, 129, 197, 0.27); }
+.select-value-color-green { background-color: rgba(123, 183, 129, 0.27); }
+.select-value-color-gray { background-color: rgba(84, 72, 49, 0.15); }
+.select-value-color-translucentGray { background-color: undefined; }
+.select-value-color-orange { background-color: rgba(224, 124, 57, 0.27); }
+.select-value-color-brown { background-color: rgba(210, 162, 141, 0.35); }
+.select-value-color-red { background-color: rgba(244, 171, 159, 0.4); }
+.select-value-color-yellow { background-color: rgba(236, 191, 66, 0.39); }
+.select-value-color-blue { background-color: rgba(93, 165, 206, 0.27); }
+.select-value-color-pageGlass { background-color: undefined; }
+.select-value-color-washGlass { background-color: undefined; }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="1ec669e8-97b2-802c-a744-e025fe7b4aaa" class="page sans"><header><div class="page-header-icon undefined"><span class="icon">🔥</span></div><h1 class="page-title">Membuat Sample API untuk Testing K6</h1><p class="page-description"></p></header><div class="page-body"><p id="1ec669e8-97b2-80bf-9c4d-e45fead840d3" class="">Demo API sederhana menggunakan <strong>Golang</strong> dan <strong>JWT Authentication</strong>. Cocok untuk testing atau demo API.</p><h3 id="1ec669e8-97b2-80f0-a28c-c86ca5c41a4b" class=""><strong>🚀 Features</strong></h3><ul id="1ec669e8-97b2-80b1-9e89-f5f6f628f80b" class="bulleted-list"><li style="list-style-type:disc">Register &amp; Login (JWT-based)</li></ul><ul id="1ec669e8-97b2-80ba-a71e-f32af6a4a0d6" class="bulleted-list"><li style="list-style-type:disc">Protected CRUD endpoints for &quot;items&quot;</li></ul><ul id="1ec669e8-97b2-8031-818e-c8368cbbe7ad" class="bulleted-list"><li style="list-style-type:disc">In-memory storage (tanpa database)</li></ul><ul id="1ec669e8-97b2-8015-9f90-dc3509bcd377" class="bulleted-list"><li style="list-style-type:disc">Standard JSON response format</li></ul><h1 id="1ec669e8-97b2-80f0-9105-d8f8d985aa74" class="">📜 Source Code</h1><ul id="1ec669e8-97b2-8014-ad8a-d61803113db8" class="bulleted-list"><li style="list-style-type:disc">Download source code Sample API di sini ▶️ ________________________</li></ul><ul id="1ec669e8-97b2-801f-97ea-c85f0db45eae" class="toggle"><li><details open=""><summary>Atau tulis code dari awal dengan langkah sebagai berikut:</summary><ol type="1" id="1ec669e8-97b2-80c9-a520-ff8380bca941" class="numbered-list" start="1"><li>Buat struktur project directory:<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-8050-8aa0-c79f72a4026e" class="code"><code class="language-Bash">📂 project/
+├── .dockerignore
+├── docker-compose.yaml
+├── Dockerfile
+├── go.mod
+├── go.sum
+└── main.go</code></pre></li></ol><ol type="1" id="1ec669e8-97b2-80dc-a404-e926b1228775" class="numbered-list" start="2"><li><code><strong>.dockerignore</strong></code><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-807d-8386-f174cd73c3c5" class="code"><code class="language-Go">Dockerfile
+docker-compose.yml
+Readme.md</code></pre></li></ol><ol type="1" id="1ec669e8-97b2-8071-b927-fcb932067338" class="numbered-list" start="3"><li><code><strong>docker-compose.yaml</strong></code><strong> </strong><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-8021-bddf-e7609730ad54" class="code"><code class="language-YAML">services:
+  k6-demo-api:
+    container_name: k6-demo-api
+    image: k6-demo-api:1.0.0
+    build:
+      context: .
+    ports:
+      - &quot;8080:8080&quot;
+    mem_limit: 256m
+    cpus: 1</code></pre></li></ol><ol type="1" id="1ec669e8-97b2-80e5-b333-eba38a57a046" class="numbered-list" start="4"><li><code><strong>Dockerfile</strong></code><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-8018-8d89-f02d25596344" class="code"><code class="language-Docker"># Stage 1: Build the application
+FROM golang:1.24-alpine AS builder
+
+# Set environment variables
+ENV GO111MODULE=on \
+    CGO_ENABLED=0 \
+    GOOS=linux \
+    GOARCH=amd64
+
+# Set working directory
+WORKDIR /app
+
+# Copy the source code
+COPY . .
+
+# Download dependencies
+RUN go mod download
+
+# Build the application
+RUN go build -o app .
+
+# Stage 2: Create the production image
+FROM alpine:latest
+
+# Install tzdata for timezone support
+RUN apk add --no-cache tzdata
+
+# Set the timezone environment variable (can be overridden by .env)
+ENV TZ=Asia/Jakarta
+
+# Configure the timezone
+RUN ln -sf /usr/share/zoneinfo/$TZ /etc/localtime &amp;&amp; echo $TZ &gt; /etc/timezone
+
+# Set working directory
+WORKDIR /app
+
+# Create user and group for application
+#
+# Create a group with GID 1001
+RUN addgroup -g 1001 binarygroup
+# Create a user with UID 1001 and assign them to the &#x27;binarygroup&#x27; group
+RUN adduser -D -u 1001 -G binarygroup userapp
+
+# Copy the binary from the builder stage
+COPY --from=builder --chown=userapp:binarygroup /app/app .
+
+# Switch to the userapp user
+USER userapp
+
+# Expose port 8080
+EXPOSE 8080
+
+# Command to run the application
+CMD [&quot;./app&quot;]
+</code></pre></li></ol><ol type="1" id="1ec669e8-97b2-8047-931a-fd1e4460e69d" class="numbered-list" start="5"><li><code><strong>go.sum</strong></code><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-8079-bbf0-ea3f6284f8ed" class="code"><code class="language-Go">github.com/golang-jwt/jwt/v4 v4.5.2 h1:YtQM7lnr8iZ+j5q71MGKkNw9Mn7AjHM68uc9g5fXeUI=
+github.com/golang-jwt/jwt/v4 v4.5.2/go.mod h1:m21LjoU+eqJr34lmDMbreY2eSTRJ1cv77w39/MY0Ch0=
+github.com/gorilla/mux v1.8.1 h1:TuBL49tXwgrFYWhqrNgrUNEY92u81SPhu7sTdzQEiWY=
+github.com/gorilla/mux v1.8.1/go.mod h1:AKf9I4AEqPTmMytcMc0KkNouC66V3BtZ4qD5fmWSiMQ=</code></pre></li></ol><ol type="1" id="1ec669e8-97b2-808c-bd7e-cebbafda6e53" class="numbered-list" start="6"><li><code><strong>main.go</strong></code><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-8002-9ebe-e2711bf3d697" class="code"><code class="language-Go">// Author: Tri Wicaksono
+// Website: https://triwicaksono.com
+// Email: inbox@triwicaksono.com
+package main
+
+import (
+	&quot;encoding/json&quot;
+	&quot;fmt&quot;
+	&quot;log&quot;
+	&quot;net/http&quot;
+	&quot;strings&quot;
+	&quot;time&quot;
+
+	&quot;github.com/golang-jwt/jwt/v4&quot;
+	&quot;github.com/gorilla/mux&quot;
+)
+
+var jwtKey = []byte(&quot;my_secret_key&quot;)
+
+type User struct {
+	Username string `json:&quot;username&quot;`
+	Password string `json:&quot;password&quot;`
+}
+
+type Claims struct {
+	Username string `json:&quot;username&quot;`
+	jwt.RegisteredClaims
+}
+
+type Item struct {
+	ID    string `json:&quot;id&quot;`
+	Title string `json:&quot;title&quot;`
+}
+
+type APIResponse struct {
+	Status  string      `json:&quot;status&quot;`
+	Message string      `json:&quot;message&quot;`
+	Data    interface{} `json:&quot;data,omitempty&quot;`
+}
+
+var users = map[string]string{}
+var items = map[string]Item{}
+
+func writeJSON(w http.ResponseWriter, statusCode int, status string, message string, data interface{}) {
+	w.Header().Set(&quot;Content-Type&quot;, &quot;application/json&quot;)
+	w.WriteHeader(statusCode)
+	json.NewEncoder(w).Encode(APIResponse{
+		Status:  strings.ToUpper(status),
+		Message: message,
+		Data:    data,
+	})
+}
+
+// ============ AUTH ============
+
+func Register(w http.ResponseWriter, r *http.Request) {
+	var u User
+	json.NewDecoder(r.Body).Decode(&amp;u)
+
+	if strings.TrimSpace(u.Username) == &quot;&quot; || strings.TrimSpace(u.Password) == &quot;&quot; {
+		writeJSON(w, http.StatusBadRequest, &quot;invalid&quot;, &quot;Username and password are required&quot;, nil)
+		return
+	}
+
+	if _, exists := users[u.Username]; exists {
+		writeJSON(w, http.StatusBadRequest, &quot;invalid&quot;, &quot;User already exists&quot;, nil)
+		return
+	}
+
+	users[u.Username] = u.Password
+	writeJSON(w, http.StatusCreated, &quot;success&quot;, &quot;User registered&quot;, nil)
+}
+
+func Login(w http.ResponseWriter, r *http.Request) {
+	var u User
+	json.NewDecoder(r.Body).Decode(&amp;u)
+
+	if strings.TrimSpace(u.Username) == &quot;&quot; || strings.TrimSpace(u.Password) == &quot;&quot; {
+		writeJSON(w, http.StatusBadRequest, &quot;invalid&quot;, &quot;Username and password are required&quot;, nil)
+		return
+	}
+
+	if pass, ok := users[u.Username]; !ok || pass != u.Password {
+		writeJSON(w, http.StatusUnauthorized, &quot;error&quot;, &quot;Invalid credentials&quot;, nil)
+		return
+	}
+
+	exp := time.Now().Add(5 * time.Minute)
+	claims := &amp;Claims{
+		Username: u.Username,
+		RegisteredClaims: jwt.RegisteredClaims{
+			ExpiresAt: jwt.NewNumericDate(exp),
+		},
+	}
+
+	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
+	tokenStr, _ := token.SignedString(jwtKey)
+
+	writeJSON(w, http.StatusOK, &quot;success&quot;, &quot;Login successful&quot;, map[string]string{&quot;token&quot;: tokenStr})
+}
+
+func AuthMiddleware(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		tokenStr := r.Header.Get(&quot;Authorization&quot;)
+		if tokenStr == &quot;&quot; {
+			writeJSON(w, http.StatusUnauthorized, &quot;unauthorized&quot;, &quot;Missing token&quot;, nil)
+			return
+		}
+
+		claims := &amp;Claims{}
+		token, err := jwt.ParseWithClaims(tokenStr, claims, func(t *jwt.Token) (interface{}, error) {
+			return jwtKey, nil
+		})
+
+		if err != nil || !token.Valid {
+			writeJSON(w, http.StatusUnauthorized, &quot;unauthorized&quot;, &quot;Invalid token&quot;, nil)
+			return
+		}
+
+		next.ServeHTTP(w, r)
+	})
+}
+
+// ============ HANDLERS ============
+
+func HealthCheck(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, &quot;success&quot;, &quot;Service is healthy&quot;, nil)
+}
+
+func GetItems(w http.ResponseWriter, r *http.Request) {
+	var result []Item
+	for _, item := range items {
+		result = append(result, item)
+	}
+	writeJSON(w, http.StatusOK, &quot;success&quot;, &quot;Fetched items&quot;, result)
+}
+
+func CreateItem(w http.ResponseWriter, r *http.Request) {
+	var item Item
+	json.NewDecoder(r.Body).Decode(&amp;item)
+
+	if strings.TrimSpace(item.ID) == &quot;&quot; || strings.TrimSpace(item.Title) == &quot;&quot; {
+		writeJSON(w, http.StatusBadRequest, &quot;invalid&quot;, &quot;Item ID and Title are required&quot;, nil)
+		return
+	}
+
+	items[item.ID] = item
+	writeJSON(w, http.StatusCreated, &quot;success&quot;, &quot;Item created&quot;, item)
+}
+
+func UpdateItem(w http.ResponseWriter, r *http.Request) {
+	id := mux.Vars(r)[&quot;id&quot;]
+	if _, exists := items[id]; !exists {
+		writeJSON(w, http.StatusNotFound, &quot;invalid&quot;, &quot;Item not found&quot;, nil)
+		return
+	}
+
+	var updated Item
+	json.NewDecoder(r.Body).Decode(&amp;updated)
+
+	if strings.TrimSpace(updated.Title) == &quot;&quot; {
+		writeJSON(w, http.StatusBadRequest, &quot;invalid&quot;, &quot;Item title is required&quot;, nil)
+		return
+	}
+
+	updated.ID = id
+	items[id] = updated
+	writeJSON(w, http.StatusOK, &quot;success&quot;, &quot;Item updated&quot;, updated)
+}
+
+func DeleteItem(w http.ResponseWriter, r *http.Request) {
+	id := mux.Vars(r)[&quot;id&quot;]
+	if _, exists := items[id]; !exists {
+		writeJSON(w, http.StatusNotFound, &quot;invalid&quot;, &quot;Item not found&quot;, nil)
+		return
+	}
+	delete(items, id)
+	writeJSON(w, http.StatusOK, &quot;success&quot;, &quot;Item deleted&quot;, nil)
+}
+
+// ============ MAIN ============
+
+func seedSampleData() {
+	items[&quot;1&quot;] = Item{ID: &quot;1&quot;, Title: &quot;First Book&quot;}
+	items[&quot;2&quot;] = Item{ID: &quot;2&quot;, Title: &quot;Second Item&quot;}
+	items[&quot;3&quot;] = Item{ID: &quot;3&quot;, Title: &quot;GoLang Guide&quot;}
+}
+
+func main() {
+	seedSampleData()
+
+	r := mux.NewRouter()
+	r.HandleFunc(&quot;/healthcheck&quot;, HealthCheck).Methods(&quot;GET&quot;)
+	r.HandleFunc(&quot;/register&quot;, Register).Methods(&quot;POST&quot;)
+	r.HandleFunc(&quot;/login&quot;, Login).Methods(&quot;POST&quot;)
+
+	api := r.PathPrefix(&quot;/items&quot;).Subrouter()
+	api.Use(AuthMiddleware)
+	api.HandleFunc(&quot;&quot;, GetItems).Methods(&quot;GET&quot;)
+	api.HandleFunc(&quot;&quot;, CreateItem).Methods(&quot;POST&quot;)
+	api.HandleFunc(&quot;/{id}&quot;, UpdateItem).Methods(&quot;PUT&quot;)
+	api.HandleFunc(&quot;/{id}&quot;, DeleteItem).Methods(&quot;DELETE&quot;)
+
+	fmt.Println(&quot;Server running at http://localhost:8080&quot;)
+	log.Fatal(http.ListenAndServe(&quot;:8080&quot;, r))
+}
+</code></pre></li></ol></details></li></ul><hr id="1ec669e8-97b2-80e0-a393-dd7a80ee9753"/><p id="1ec669e8-97b2-80a5-8d75-f551b63c9e52" class="">
+</p><h1 id="1ec669e8-97b2-8089-91e9-c28c87d26bb3" class=""><strong>🛠️ Cara Menjalankan</strong></h1><p id="1ec669e8-97b2-80b7-b4e5-d03cd7d11718" class="">Pastikan kamu sudah memiliki Go (versi 1.18 atau lebih baru).</p><h3 id="1ec669e8-97b2-804a-8439-d5174ee7724b" class=""><strong>🔹 Jalankan melalui RUN:</strong></h3><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-8036-83b6-f4a558ee2ad7" class="code"><code class="language-Shell" style="white-space:pre-wrap;word-break:break-all">go run main.go</code></pre><h3 id="1ec669e8-97b2-806b-8a3c-d800ffa199ca" class=""><strong>🔹 Jalankan melalui build menjadi file binary:</strong></h3><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-80c0-b1f4-e8fc2ffc41d3" class="code"><code class="language-Shell" style="white-space:pre-wrap;word-break:break-all">go build -o my-api
+./my-api</code></pre><h3 id="1ec669e8-97b2-8041-914f-e8df9a0b5f00" class=""><strong>🔹 Atau jalankan melalui Docker:</strong></h3><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-808e-a776-fa0491df6ac4" class="code"><code class="language-Shell" style="white-space:pre-wrap;word-break:break-all">docker compose build &amp;&amp; docker compose up -d</code></pre><p id="1ec669e8-97b2-80ec-9993-f376dc88efa2" class="">
+</p><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="1ec669e8-97b2-80cb-8a16-f3f7f80e8f3a"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><p id="1ec669e8-97b2-8064-9296-f2ba596b8935" class="">API akan berjalan di: <a href="http://localhost:8080/">http://localhost:8080</a></p></div></figure><hr id="1ec669e8-97b2-80e5-9531-e576fbdc5097"/><h1 id="1ec669e8-97b2-8000-bd2d-e72582e04aae" class=""><strong>📚 API Documentation</strong></h1><h3 id="1ec669e8-97b2-80c0-916b-ed9e81b143dc" class=""><strong>GET </strong><code><strong>/healthcheck</strong></code></h3><p id="1ec669e8-97b2-8032-93c5-d41afeb7e2ad" class="">Default enpoint untuk success response.</p><p id="1ec669e8-97b2-80b6-b995-d39146325c62" class=""><strong>Response:</strong></p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-8069-984f-f34d4fd1fea5" class="code"><code class="language-JSON" style="white-space:pre-wrap;word-break:break-all">{
+    &quot;status&quot;: &quot;SUCCESS&quot;,
+    &quot;message&quot;: &quot;Service is healthy&quot;
+}</code></pre><p id="1ec669e8-97b2-80c5-acb7-cecfc70114d2" class=""><strong>cURL Example:</strong></p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-8007-b3d4-fddae186d0dd" class="code"><code class="language-Shell" style="white-space:pre-wrap;word-break:break-all">curl --location &#x27;http://localhost:8080/healthcheck&#x27;</code></pre><hr id="1ec669e8-97b2-8056-bd22-f86b2962acc0"/><h3 id="1ec669e8-97b2-80df-adc6-c26058cdc7ee" class=""><strong>POST </strong><code><strong>/register</strong></code></h3><p id="1ec669e8-97b2-8002-978f-dca1fa9cbab9" class="">Register user baru.</p><p id="1ec669e8-97b2-80a3-ab96-de55cd41588d" class=""><strong>Request Body:</strong></p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-805a-ab96-d838d5d2c322" class="code"><code class="language-JSON" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;username&quot;: &quot;user1&quot;,
+  &quot;password&quot;: &quot;1234&quot;
+}</code></pre><p id="1ec669e8-97b2-807b-b6c1-ca01c7bf7e9f" class=""><strong>Response:</strong></p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-8001-ae89-c1422e92d513" class="code"><code class="language-JSON" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;status&quot;: &quot;SUCCESS&quot;,
+  &quot;message&quot;: &quot;User registered&quot;
+}</code></pre><p id="1ec669e8-97b2-804a-95f5-e04d5bf3f6ff" class=""><strong>cURL Example:</strong></p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-801a-b402-d2358413a686" class="code"><code class="language-Shell" style="white-space:pre-wrap;word-break:break-all">curl -X POST http://localhost:8080/register \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;username&quot;: &quot;user1&quot;, &quot;password&quot;: &quot;1234&quot;}&#x27;</code></pre><hr id="1ec669e8-97b2-803f-83c2-c72ed2568d4f"/><h3 id="1ec669e8-97b2-80bd-8d8a-e0620fe73147" class=""><strong>POST </strong><code><strong>/login</strong></code></h3><p id="1ec669e8-97b2-807f-9aaf-f582ecd3b9f2" class="">Login dan mendapatkan JWT token.</p><p id="1ec669e8-97b2-8058-b502-d1a03342fd63" class=""><strong>Request Body:</strong></p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-80fa-9e36-e7bf6a17b2e8" class="code"><code class="language-JSON" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;username&quot;: &quot;user1&quot;,
+  &quot;password&quot;: &quot;1234&quot;
+}</code></pre><p id="1ec669e8-97b2-80f8-9fea-db6b07f745e4" class=""><strong>Response:</strong></p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-803f-ac9b-ff33265687a2" class="code"><code class="language-JSON" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;status&quot;: &quot;SUCCESS&quot;,
+  &quot;message&quot;: &quot;Login successful&quot;,
+  &quot;data&quot;: {
+    &quot;token&quot;: &quot;&lt;jwt_token_here&gt;&quot;
+  }
+}</code></pre><blockquote id="1ec669e8-97b2-80bb-a0f1-cc1e0a9ac130" class="">💡 Simpan token dari response untuk digunakan pada endpoint yang dilindungi.</blockquote><p id="1ec669e8-97b2-804e-b28e-f3d6875979ae" class=""><strong>cURL Example:</strong></p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-802f-b41e-c3061a03f860" class="code"><code class="language-Shell" style="white-space:pre-wrap;word-break:break-all">curl -X POST http://localhost:8080/login \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;username&quot;: &quot;user1&quot;, &quot;password&quot;: &quot;1234&quot;}&#x27;</code></pre><hr id="1ec669e8-97b2-80e9-b0c3-cfd60ce7f766"/><h2 id="1ec669e8-97b2-80f9-b197-f6dd12d1b2af" class=""><strong>📦 Items</strong></h2><blockquote id="1ec669e8-97b2-80d2-8cca-c514cf18eb85" class="">✅ Semua endpoint /items harus menyertakan header:</blockquote><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-80b9-acd5-f6218b77373e" class="code"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">Authorization: &lt;jwt_token&gt;</code></pre><hr id="1ec669e8-97b2-801f-b750-f6ffb1394b8d"/><h3 id="1ec669e8-97b2-8065-a7b5-de196cdf1db8" class=""><strong>GET </strong><code><strong>/items</strong></code></h3><p id="1ec669e8-97b2-8095-8acf-ffbcfb4d5eee" class="">Ambil semua item.</p><p id="1ec669e8-97b2-805e-bf46-e36ac6e7ba84" class=""><strong>Response:</strong></p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-80a5-8163-d2caa3f2f4d3" class="code"><code class="language-JSON" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;status&quot;: &quot;SUCCESS&quot;,
+  &quot;message&quot;: &quot;Fetched items&quot;,
+  &quot;data&quot;: [
+    { &quot;id&quot;: &quot;1&quot;, &quot;title&quot;: &quot;First Book&quot; },
+    { &quot;id&quot;: &quot;2&quot;, &quot;title&quot;: &quot;Second Item&quot; },
+    { &quot;id&quot;: &quot;3&quot;, &quot;title&quot;: &quot;GoLang Guide&quot; }
+  ]
+}</code></pre><p id="1ec669e8-97b2-804b-b3c2-d172b8d43e5e" class=""><strong>cURL Example:</strong></p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-80a2-bc4d-d4e0e95cd7a2" class="code"><code class="language-Shell" style="white-space:pre-wrap;word-break:break-all">curl -X GET http://localhost:8080/items \
+  -H &quot;Authorization: &lt;token&gt;&quot;</code></pre><hr id="1ec669e8-97b2-804b-ba02-c47591daae37"/><h3 id="1ec669e8-97b2-8033-a2b8-ce6609a27923" class=""><strong>POST </strong><code><strong>/items</strong></code></h3><p id="1ec669e8-97b2-80f1-90d7-f1605f374e0f" class="">Buat item baru.</p><p id="1ec669e8-97b2-807a-8b90-d35acaa7bce2" class=""><strong>Request Body:</strong></p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-800b-ac4d-f6aa417c610d" class="code"><code class="language-JSON" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;id&quot;: &quot;4&quot;,
+  &quot;title&quot;: &quot;New Book&quot;
+}</code></pre><p id="1ec669e8-97b2-8076-a89a-dd34f6543c7b" class=""><strong>Response:</strong></p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-80d3-9910-d6ebe93b627f" class="code"><code class="language-JSON" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;status&quot;: &quot;SUCCESS&quot;,
+  &quot;message&quot;: &quot;Item created&quot;,
+  &quot;data&quot;: {
+    &quot;id&quot;: &quot;4&quot;,
+    &quot;title&quot;: &quot;New Book&quot;
+  }
+}</code></pre><p id="1ec669e8-97b2-8024-8584-cf88d9063803" class=""><strong>cURL Example:</strong></p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-80fc-a109-c22433a4bfa7" class="code"><code class="language-Shell" style="white-space:pre-wrap;word-break:break-all">curl -X POST http://localhost:8080/items \
+  -H &quot;Content-Type: application/json&quot; \
+  -H &quot;Authorization: &lt;token&gt;&quot; \
+  -d &#x27;{&quot;id&quot;: &quot;4&quot;, &quot;title&quot;: &quot;New Book&quot;}&#x27;</code></pre><hr id="1ec669e8-97b2-801f-b9c4-cd56f700b82a"/><h3 id="1ec669e8-97b2-8004-9656-e27f8a7829f1" class=""><strong>PUT </strong><code><strong>/items/{id}</strong></code></h3><p id="1ec669e8-97b2-80d8-8e13-cc24a3b342d6" class="">Update item berdasarkan ID.</p><p id="1ec669e8-97b2-80ec-8231-c4add198907f" class=""><strong>Request Body:</strong></p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-800c-bea9-e707e0ad83bf" class="code"><code class="language-JSON" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;title&quot;: &quot;Updated Title&quot;
+}</code></pre><p id="1ec669e8-97b2-800b-ab39-f59786f9edd1" class=""><strong>Response:</strong></p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-80d9-857f-ceb0f8da6ce6" class="code"><code class="language-JSON" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;status&quot;: &quot;SUCCESS&quot;,
+  &quot;message&quot;: &quot;Item updated&quot;,
+  &quot;data&quot;: {
+    &quot;id&quot;: &quot;4&quot;,
+    &quot;title&quot;: &quot;Updated Title&quot;
+  }
+}</code></pre><p id="1ec669e8-97b2-809e-8966-e5e3d685a093" class=""><strong>cURL Example:</strong></p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-80f5-9038-cab0144cbcaa" class="code"><code class="language-Shell" style="white-space:pre-wrap;word-break:break-all">curl -X PUT http://localhost:8080/items/4 \
+  -H &quot;Content-Type: application/json&quot; \
+  -H &quot;Authorization: &lt;token&gt;&quot; \
+  -d &#x27;{&quot;title&quot;: &quot;Updated Title&quot;}&#x27;</code></pre><hr id="1ec669e8-97b2-80df-9665-f32dfd07a195"/><h3 id="1ec669e8-97b2-80ee-a226-db1d602327e1" class=""><strong>DELETE </strong><code><strong>/items/{id}</strong></code></h3><p id="1ec669e8-97b2-8073-ba71-efc53f459148" class="">Hapus item berdasarkan ID.</p><p id="1ec669e8-97b2-803f-80d1-e74a941ff83c" class=""><strong>Response:</strong></p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-80b5-9d28-d488f49327da" class="code"><code class="language-JSON" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;status&quot;: &quot;SUCCESS&quot;,
+  &quot;message&quot;: &quot;Item deleted&quot;
+}</code></pre><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-8065-8ec5-f6c10da852e5" class="code"><code class="language-Shell" style="white-space:pre-wrap;word-break:break-all">curl -X DELETE http://localhost:8080/items/4 \
+  -H &quot;Authorization: &lt;token&gt;&quot;</code></pre><hr id="1ec669e8-97b2-8035-ba10-ed930fe6b5dd"/><h1 id="1ec669e8-97b2-8011-bc04-f3a3c4578708" class=""><strong>⚠️ Notes</strong></h1><ul id="1ec669e8-97b2-809c-b135-db94bca0fd11" class="bulleted-list"><li style="list-style-type:disc">Data disimpan hanya di memori (RAM), akan hilang saat server restart.</li></ul><ul id="1ec669e8-97b2-8003-ab7f-dfb113665454" class="bulleted-list"><li style="list-style-type:disc">JWT berlaku selama 5 menit.</li></ul><ul id="1ec669e8-97b2-80b6-8473-c70a3a73bb60" class="bulleted-list"><li style="list-style-type:disc">Token dikirim melalui header <code>Authorization</code>.</li></ul><hr id="1ec669e8-97b2-806c-a891-e274ba3f7165"/><h1 id="1ec669e8-97b2-8007-8104-fbb531fbe6bd" class=""><strong>📦 Response Format</strong></h1><p id="1ec669e8-97b2-80b9-80bd-c3c727cabb84" class="">Semua API akan merespon dalam format berikut:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1ec669e8-97b2-80db-94eb-e5dce90535c0" class="code"><code class="language-JSON" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;status&quot;: &quot;SUCCESS | ERROR | INVALID | UNAUTHORIZED&quot;,
+  &quot;message&quot;: &quot;Descriptive message&quot;,
+  &quot;data&quot;: { ...optional }
+}</code></pre></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

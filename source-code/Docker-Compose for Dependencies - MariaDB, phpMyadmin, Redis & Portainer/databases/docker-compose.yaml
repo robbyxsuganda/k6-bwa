@@ -1,0 +1,53 @@
+services:
+  mariadb:
+    image: mariadb:latest
+    container_name: mariadb
+    ports:
+      - 3306:3306 
+    restart: always
+    volumes:
+      - mariadb-data:/var/lib/mysql
+    environment:
+      MARIADB_ROOT_PASSWORD: secret
+      MARIADB_MYSQL_LOCAL_INFILE: 1
+      MARIADB_MAX_CONNECTIONS: 1000
+      MARIADB_INNODB_BUFFER_POOL_SIZE: 512M
+    networks:
+      - database_network
+  
+  redis:
+    image: redis:latest
+    container_name: redis
+    restart: unless-stopped
+    ports:
+      - 6379:6379
+    volumes:
+      - redis-data:/data
+    command: >
+      redis-server --save "" --appendonly no --maxclients 10000 --timeout 1 --tcp-keepalive 60
+    networks:
+      - database_network
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mariadb
+      PMA_PORT: 3306
+    ports:
+      - "8033:80"
+    depends_on:
+      - mariadb
+    networks:
+      - database_network
+
+volumes:
+  mariadb-data:
+    name: mariadb-data
+  redis-data:
+    name: redis-data
+
+networks:
+  database_network:
+    driver: bridge

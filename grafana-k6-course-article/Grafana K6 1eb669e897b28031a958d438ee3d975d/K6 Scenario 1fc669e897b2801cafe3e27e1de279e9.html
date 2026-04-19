@@ -1,0 +1,844 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>K6 Scenario</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 3px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-block;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1.25em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(50, 48, 44, 1);
+}
+.highlight-gray {
+	color: rgba(115, 114, 110, 1);
+	fill: rgba(115, 114, 110, 1);
+}
+.highlight-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.highlight-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.highlight-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.highlight-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.highlight-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(205, 60, 58, 1);
+	fill: rgba(205, 60, 58, 1);
+}
+.highlight-default_background {
+	color: rgba(50, 48, 44, 1);
+}
+.highlight-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.highlight-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.highlight-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.highlight-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.highlight-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.highlight-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.highlight-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.highlight-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.highlight-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(115, 114, 110, 1);
+	fill: rgba(115, 114, 110, 1);
+}
+.block-color-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.block-color-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.block-color-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.block-color-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.block-color-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(205, 60, 58, 1);
+	fill: rgba(205, 60, 58, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.block-color-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.block-color-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.block-color-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.block-color-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.block-color-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.block-color-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.select-value-color-uiBlue { background-color: undefined; }
+.select-value-color-pink { background-color: rgba(225, 136, 179, 0.27); }
+.select-value-color-purple { background-color: rgba(168, 129, 197, 0.27); }
+.select-value-color-green { background-color: rgba(123, 183, 129, 0.27); }
+.select-value-color-gray { background-color: rgba(84, 72, 49, 0.15); }
+.select-value-color-translucentGray { background-color: undefined; }
+.select-value-color-orange { background-color: rgba(224, 124, 57, 0.27); }
+.select-value-color-brown { background-color: rgba(210, 162, 141, 0.35); }
+.select-value-color-red { background-color: rgba(244, 171, 159, 0.4); }
+.select-value-color-yellow { background-color: rgba(236, 191, 66, 0.39); }
+.select-value-color-blue { background-color: rgba(93, 165, 206, 0.27); }
+.select-value-color-pageGlass { background-color: undefined; }
+.select-value-color-washGlass { background-color: undefined; }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="1fc669e8-97b2-801c-afe3-e27e1de279e9" class="page sans"><header><div class="page-header-icon undefined"><span class="icon">🎭</span></div><h1 class="page-title">K6 <strong>Scenario</strong></h1><p class="page-description"></p></header><div class="page-body"><ul id="1fc669e8-97b2-80a7-8e81-f0eab7031ed6" class="bulleted-list"><li style="list-style-type:disc"><code>default</code> function gampang bikin tes, tapi bakal ribet kalau skenario makin banyak.</li></ul><ul id="1fc669e8-97b2-80b3-b058-f693ed48de72" class="bulleted-list"><li style="list-style-type:disc">Semakin banyak tes → <code>default</code> function jadi panjang &amp; susah di-maintain.</li></ul><ul id="1fc669e8-97b2-80a1-8a8b-fb120e3c6513" class="bulleted-list"><li style="list-style-type:disc">Kalau pisah ke banyak file, harus dijalankan satu per satu.</li></ul><ul id="1fc669e8-97b2-8099-802b-f5e9884d43e6" class="bulleted-list"><li style="list-style-type:disc"><code>K6 Scenario</code> solusinya: bisa bikin banyak function (tidak hanya <code>default</code> function) dengan aturan eksekusi yang beda-beda (jumlah VU, durasi, startTime, dll) dalam <strong>satu file</strong>.</li></ul><ul id="1fc669e8-97b2-8031-8506-f4f95d68cd14" class="bulleted-list"><li style="list-style-type:disc">Cocok buat simulasi kompleks (misal: login dulu, lalu fetch data, lalu submit form).</li></ul><ul id="1fc669e8-97b2-807f-b421-eb8b028e813c" class="bulleted-list"><li style="list-style-type:disc">Bisa dijalankan banyak skenario paralel dalam satu script.</li></ul><p id="1fc669e8-97b2-80d2-86f4-f9db9166e300" class="">
+</p><figure class="block-color-pink callout" style="white-space:pre-wrap;display:flex" id="1fc669e8-97b2-808b-9026-f922c153736f"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><p id="1fc669e8-97b2-8008-b213-de7ecdf61227" class=""><em><mark class="highlight-default">Dengan </mark></em><em><code>K6 Scenario</code></em><em><mark class="highlight-default">, bisa jalankan banyak skenario uji dalam satu file, lebih rapi, fleksibel, dan realistik.</mark></em></p></div></figure><h1 id="1fc669e8-97b2-8061-b4be-fc8886f8932a" class="">Struktur Dasar</h1><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1fc669e8-97b2-80d4-ace3-e81da240c0a1" class="code"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">export const options = {
+  scenarios: {
+    example_scenario: { // nama scenario
+      executor: &#x27;constant-vus&#x27;, // jenis executor
+      exec: &#x27;getItems&#x27;, // fungsi yang dijalankan
+      vus: 10,
+      duration: &#x27;30s&#x27;,
+      startTime: &#x27;0s&#x27;, // opsional
+    }
+  }
+};
+</code></pre><h1 id="1fc669e8-97b2-8035-8eff-f0fa234b8002" class="">Scenario Executors</h1><p id="1fc669e8-97b2-803d-b06a-db8c5f830b10" class="">Tiap skenario test, VU akan dijalankan oleh Executor. Jenis-jenis executor:</p><h2 id="1fc669e8-97b2-8023-ba35-c28ca8806ea1" class="">1. Berdasarkan Jumlah Iterasi</h2><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><code><strong>shared-iterations</strong></code></summary><div class="indented"><p id="1fc669e8-97b2-80cc-8636-fe7e548cb4a9" class="">Iterasi dibagi rata ke semua VU. Total iterasi ditentukan di awal, lalu VU saling berbagi.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1fc669e8-97b2-80ac-a6f4-ece0c595cf97" class="code"><code class="language-JavaScript">shared_iterations: {
+  executor: &#x27;shared-iterations&#x27;,
+  exec: &#x27;runSharedIterations&#x27;,
+  vus: 2,
+  iterations: 6,
+  startTime: &#x27;0s&#x27;
+}</code></pre><ul id="1fc669e8-97b2-80c6-a4f0-c341971e6b00" class="bulleted-list"><li style="list-style-type:disc"><code>executor</code>: Jenis eksekusi (<code>shared-iterations</code>) </li></ul><ul id="1fc669e8-97b2-808c-b87a-e9c7d27d5daa" class="bulleted-list"><li style="list-style-type:disc"><code>exec</code>: Nama fungsi yang dijalankan (<code>runSharedIterations</code>).</li></ul><ul id="1fc669e8-97b2-8097-934d-c166f652f601" class="bulleted-list"><li style="list-style-type:disc"><code>vus</code>: Jumlah VU yang digunakan (2).</li></ul><ul id="1fc669e8-97b2-805f-95a9-eda31eb84b02" class="bulleted-list"><li style="list-style-type:disc"><code>iterations</code>: Total iterasi yang akan dibagi ke VU.</li></ul><ul id="1fc669e8-97b2-80dd-9c6a-d634897f9969" class="bulleted-list"><li style="list-style-type:disc"><code>startTime</code>: Mulai dari detik ke-0.</li></ul><p id="1fc669e8-97b2-8079-b798-cecf95d9ac6a" class=""><strong>Result Output </strong>→ total <strong>6 iterasi dibagi ke 2 VU</strong>.</p><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="1fc669e8-97b2-80bb-b6d0-ef3231941c6a"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><p id="1fc669e8-97b2-801a-ac71-ec243ca8541f" class=""><em><strong>References:</strong></em></p><ul id="1fc669e8-97b2-802e-8cfa-f34608538698" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default"><a href="https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/shared-iterations/">https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/shared-iterations/</a></mark></li></ul></div></figure><hr id="1fc669e8-97b2-802a-8239-d27a0cf9b3c6"/></div></details><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><code><strong>per-vu-iterations</strong></code></summary><div class="indented"><p id="1fc669e8-97b2-80a8-aede-e993609b8194" class="">Setiap VU menjalankan jumlah iterasi yang ditentukan. Total iterasi = VU × iterations.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1fc669e8-97b2-808f-ae73-f74110a78caa" class="code"><code class="language-JavaScript">per_vu_iterations: {
+  executor: &#x27;per-vu-iterations&#x27;,
+  exec: &#x27;runPerVUIterations&#x27;,
+  vus: 2,
+  iterations: 3,
+  startTime: &#x27;1s&#x27;,
+}</code></pre><ul id="1fc669e8-97b2-80d5-9bbb-d2ec0605459e" class="bulleted-list"><li style="list-style-type:disc"><code>executor</code>: Jenis eksekusi (<code>per-vu-iterations</code>)</li></ul><ul id="1fc669e8-97b2-8077-a137-fd253caffaed" class="bulleted-list"><li style="list-style-type:disc"><code>exec</code>: Fungsi yang dijalankan.</li></ul><ul id="1fc669e8-97b2-805e-9bcc-e9107a8559be" class="bulleted-list"><li style="list-style-type:disc"><code>vus</code>: 2 VU.</li></ul><ul id="1fc669e8-97b2-80e9-9fd2-c86dbaf64b24" class="bulleted-list"><li style="list-style-type:disc"><code>iterations</code>: Per VU.</li></ul><ul id="1fc669e8-97b2-80ad-9a34-e3f175ced21f" class="bulleted-list"><li style="list-style-type:disc"><code>startTime</code>: Mulai di detik ke-1.</li></ul><p id="1fc669e8-97b2-8005-bde9-cffd356a4e97" class=""><strong>Result Output </strong>→ <strong>tiap VU jalan 3 iterasi</strong>, total 6 iterasi (2×3).</p><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="1fc669e8-97b2-800c-8f8a-f7c3519b4c52"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><p id="1fc669e8-97b2-8037-b7a3-c7399951d080" class=""><em><strong>References:</strong></em></p><ul id="1fc669e8-97b2-8019-b4b9-c3db0380cb01" class="bulleted-list"><li style="list-style-type:disc"><a href="https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/per-vu-iterations/">https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/per-vu-iterations/</a></li></ul></div></figure><hr id="1fc669e8-97b2-8009-9b15-df50263631b7"/></div></details><h2 id="1fc669e8-97b2-8060-a437-ee514a15825e" class="">2. Berdasarkan Jumlah VU</h2><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><code><strong>constant-vus</strong></code></summary><div class="indented"><p id="1fc669e8-97b2-80e4-a82c-e8407238d84a" class="">Menjalankan jumlah VU tetap selama durasi tertentu.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1fc669e8-97b2-80f9-9eca-e066324e30f4" class="code"><code class="language-JavaScript">constant_vus: {
+  executor: &#x27;constant-vus&#x27;,
+  exec: &#x27;runConstantVUs&#x27;,
+  vus: 2,
+  duration: &#x27;5s&#x27;,
+  startTime: &#x27;2s&#x27;,
+}</code></pre><ul id="1fc669e8-97b2-806a-8fea-e62bdb2cecfd" class="bulleted-list"><li style="list-style-type:disc"><code>executor</code>: Jenis eksekusi (<code>constant-vus</code>)</li></ul><ul id="1fc669e8-97b2-803c-bc82-fb5db09fd207" class="bulleted-list"><li style="list-style-type:disc"><code>exec</code>: Fungsi yang dijalankan.</li></ul><ul id="1fc669e8-97b2-8004-b573-c9276bc3e156" class="bulleted-list"><li style="list-style-type:disc"><code>vus</code>: Jumlah VU tetap.</li></ul><ul id="1fc669e8-97b2-801a-afeb-e6215a8a7be5" class="bulleted-list"><li style="list-style-type:disc"><code>duration</code>: Berapa lama jalan.</li></ul><ul id="1fc669e8-97b2-806d-b460-c4075d5dd533" class="bulleted-list"><li style="list-style-type:disc"><code>startTime</code>: Mulai di detik ke-2.</li></ul><p id="1fc669e8-97b2-8007-87a7-cf0f21d28890" class=""><strong>Result Output </strong>→ 2 VU aktif terus selama 5 detik.</p><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="1fc669e8-97b2-80d7-870c-fc352579ba76"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><p id="1fc669e8-97b2-804c-852f-eee08fb1c514" class=""><em><strong>References:</strong></em></p><ul id="1fc669e8-97b2-802d-aed8-c03f563e4fd0" class="bulleted-list"><li style="list-style-type:disc"><a href="https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/constant-vus/">https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/constant-vus/</a></li></ul></div></figure><hr id="1fc669e8-97b2-80e3-bc71-ed1c81db338d"/></div></details><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><code><strong>ramping-vus</strong></code></summary><div class="indented"><p id="1fc669e8-97b2-80bd-b547-c345d8e877a6" class="">Jumlah VU naik atau turun, seperti konfigurasi <code>stages</code>.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1fc669e8-97b2-8072-8d8d-c16a20ae190c" class="code"><code class="language-JavaScript">ramping_vus: {
+  executor: &#x27;ramping-vus&#x27;,
+  exec: &#x27;runRampingVUs&#x27;,
+  stages: [
+    { duration: &#x27;2s&#x27;, target: 5 },
+    { duration: &#x27;2s&#x27;, target: 0 },
+  ],
+  startTime: &#x27;3s&#x27;,
+}</code></pre><ul id="1fc669e8-97b2-80a8-9085-eefaba764f82" class="bulleted-list"><li style="list-style-type:disc"><code>executor</code>: Jenis eksekusi (<code>ramping-vus</code>)</li></ul><ul id="1fc669e8-97b2-804a-aad1-e06dc84645e2" class="bulleted-list"><li style="list-style-type:disc"><code>exec</code>: Fungsi yang dijalankan.</li></ul><ul id="1fc669e8-97b2-80c7-80b6-f9d2d2b19b8e" class="bulleted-list"><li style="list-style-type:disc"><code>stages</code>:<ul id="1fc669e8-97b2-8002-ba95-d3163a5f6006" class="bulleted-list"><li style="list-style-type:circle">Naik ke 5 VU dalam 2 detik.</li></ul><ul id="1fc669e8-97b2-80a6-bcb5-d97ae12cfbee" class="bulleted-list"><li style="list-style-type:circle">Turun ke 0 VU dalam 2 detik.</li></ul></li></ul><ul id="1fc669e8-97b2-8057-a72d-cf446063ee06" class="bulleted-list"><li style="list-style-type:disc"><code>startTime</code>: Mulai di detik ke-3.</li></ul><p id="1fc669e8-97b2-80f7-8486-d96373f9fe2a" class=""><strong>Result Output </strong>→ jumlah VU <strong>naik &amp; turun sesuai </strong><code><strong>stages</strong></code>.</p><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="1fc669e8-97b2-807a-b7d2-d0861826c7ee"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><p id="1fc669e8-97b2-801c-bdce-daa5ce0c35c0" class=""><em><strong>References:</strong></em></p><ul id="1fc669e8-97b2-80a4-b2d2-c269dfd20387" class="bulleted-list"><li style="list-style-type:disc"><a href="https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/ramping-vus/">https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/ramping-vus/</a></li></ul></div></figure><hr id="1fc669e8-97b2-8036-8de8-ed27882827dc"/></div></details><h2 id="1fc669e8-97b2-80ad-a805-f2628122ec53" class="">3. Berdasarkan Iterasi Rate</h2><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><code><strong>constant-arrival-rate</strong></code></summary><div class="indented"><p id="1fc669e8-97b2-80b1-b5fa-ccbe1327fb05" class="">Iterasi dijalankan pada laju tetap, misalnya 10 request per detik, tidak bergantung pada jumlah VU.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1fc669e8-97b2-80ee-b283-e3fbfd1da0f6" class="code"><code class="language-JavaScript">constant_arrival_rate: {
+  executor: &#x27;constant-arrival-rate&#x27;,
+  exec: &#x27;runConstantArrival&#x27;,
+  rate: 5,
+  timeUnit: &#x27;1s&#x27;,
+  duration: &#x27;5s&#x27;,
+  preAllocatedVUs: 4,
+  startTime: &#x27;4s&#x27;,
+}</code></pre><ul id="1fc669e8-97b2-8036-8070-ee1a7b915043" class="bulleted-list"><li style="list-style-type:disc"><code>executor</code>: Jenis eksekusi (<code>constant-arrival-rate</code>)</li></ul><ul id="1fc669e8-97b2-8040-9fda-e2b6ab9ed5bf" class="bulleted-list"><li style="list-style-type:disc"><code>exec</code>: Fungsi yang dijalankan.</li></ul><ul id="1fc669e8-97b2-80d0-affe-eb155aece84a" class="bulleted-list"><li style="list-style-type:disc"><code>rate</code>: Jumlah iterasi per <code>timeUnit</code>.</li></ul><ul id="1fc669e8-97b2-8091-835f-f1e274f81aa7" class="bulleted-list"><li style="list-style-type:disc"><code>timeUnit</code>: Satuan waktu (<code>1s</code>).</li></ul><ul id="1fc669e8-97b2-8013-8e5d-e54fc653fcf3" class="bulleted-list"><li style="list-style-type:disc"><code>duration</code>: Durasi skenario.</li></ul><ul id="1fc669e8-97b2-809e-90b9-d2184b402df9" class="bulleted-list"><li style="list-style-type:disc"><code>preAllocatedVUs</code>: Cadangan VU awal (bisa naik otomatis kalau butuh).</li></ul><ul id="1fc669e8-97b2-80b6-9a2e-c077c96c351c" class="bulleted-list"><li style="list-style-type:disc"><code>startTime</code>: Mulai di detik ke-4.</li></ul><p id="1fc669e8-97b2-80c0-91ec-ed64ac3727a1" class=""><strong>Result Output </strong>→ <strong>5 iterasi per detik</strong>, konstan.</p><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="1fc669e8-97b2-8072-bbac-f656a171fe34"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><p id="1fc669e8-97b2-8059-a787-f38eaa2a8091" class=""><em><strong>References:</strong></em></p><ul id="1fc669e8-97b2-80fc-9d04-e6ea9a434fc6" class="bulleted-list"><li style="list-style-type:disc"><a href="https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/constant-arrival-rate/">https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/constant-arrival-rate/</a></li></ul></div></figure><hr id="1fc669e8-97b2-801c-b830-ef386ebdd8cc"/></div></details><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><code><strong>ramping-arrival-rate</strong></code></summary><div class="indented"><p id="1fc669e8-97b2-8062-b3e9-f8abed2d6fb9" class="">Laju iterasi meningkat atau menurun seiring waktu, dikontrol lewat <code>stages</code>.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1fc669e8-97b2-80bd-9570-c5f3236e1621" class="code"><code class="language-JavaScript">ramping_arrival_rate: {
+  executor: &#x27;ramping-arrival-rate&#x27;,
+  exec: &#x27;runRampingArrival&#x27;,
+  startRate: 1,
+  timeUnit: &#x27;1s&#x27;,
+  preAllocatedVUs: 2,
+  maxVUs: 10,
+  stages: [
+    { target: 4, duration: &#x27;2s&#x27; },
+    { target: 6, duration: &#x27;2s&#x27; },
+    { target: 0, duration: &#x27;1s&#x27; },
+  ],
+  startTime: &#x27;5s&#x27;,
+}</code></pre><ul id="1fc669e8-97b2-801f-a726-c5223e8ed2b6" class="bulleted-list"><li style="list-style-type:disc"><code>executor</code>: Jenis eksekusi (<code>ramping-arrival-rate</code>)</li></ul><ul id="1fc669e8-97b2-8043-a455-e1fb0b28fe33" class="bulleted-list"><li style="list-style-type:disc"><code>exec</code>: Fungsi yang dijalankan.</li></ul><ul id="1fc669e8-97b2-800e-bcf7-d3e0f7fd71fd" class="bulleted-list"><li style="list-style-type:disc"><code>startRate</code>: Mulai dari 1 iterasi per detik.</li></ul><ul id="1fc669e8-97b2-808e-b569-fa29b5b4b2e3" class="bulleted-list"><li style="list-style-type:disc"><code>timeUnit</code>: Satuan waktu untuk rate (<code>1s</code>).</li></ul><ul id="1fc669e8-97b2-8076-8d89-c47cd1fce96d" class="bulleted-list"><li style="list-style-type:disc"><code>preAllocatedVUs</code>: VU awal disiapkan.</li></ul><ul id="1fc669e8-97b2-8077-8fcf-ea1bb2e4a073" class="bulleted-list"><li style="list-style-type:disc"><code>maxVUs</code>: Batas maksimum VU yang bisa dipakai.</li></ul><ul id="1fc669e8-97b2-807a-9d97-d2e1e3012778" class="bulleted-list"><li style="list-style-type:disc"><code>stages</code>:<ul id="1fc669e8-97b2-806f-9312-fe393a86b0e5" class="bulleted-list"><li style="list-style-type:circle">Naik ke 4 iterasi/detik dalam 2 detik,</li></ul><ul id="1fc669e8-97b2-80ed-b400-e86eb66b3e52" class="bulleted-list"><li style="list-style-type:circle">Naik ke 6 iterasi/detik selama 2 detik,</li></ul><ul id="1fc669e8-97b2-80db-8589-fecfa942894a" class="bulleted-list"><li style="list-style-type:circle">Turun ke 0 dalam 1 detik.</li></ul></li></ul><ul id="1fc669e8-97b2-80bd-8a6d-fb33746f56ff" class="bulleted-list"><li style="list-style-type:disc"><code>startTime</code>: Mulai di detik ke-5.</li></ul><p id="1fc669e8-97b2-80e0-81d0-d35e97c0d155" class=""><strong>Result Output → laju iterasi naik-turun seperti yang dijelaskan di </strong><code><strong>stages</strong></code><strong>.</strong></p><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="1fc669e8-97b2-80a0-bcd0-c4a88de532af"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><p id="1fc669e8-97b2-803e-8451-e1aca0be4566" class=""><em><strong>References:</strong></em></p><ul id="1fc669e8-97b2-8083-a942-e1bed9f5552f" class="bulleted-list"><li style="list-style-type:disc"><a href="https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/ramping-arrival-rate/">https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/ramping-arrival-rate/</a></li></ul></div></figure><hr id="1fc669e8-97b2-808e-b5c8-c4a40bb2d9cc"/></div></details><p id="1fc669e8-97b2-80a1-bc73-cb262a1b9f52" class="">
+</p><h1 id="1fc669e8-97b2-80cd-b40e-e362d71d3a0b" class="">💡 Contoh Implementasi Scenario</h1><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1fc669e8-97b2-8022-bcf7-c6c0a878e6a3" class="code"><code class="language-JavaScript">import { check } from &#x27;k6&#x27;;
+import { login } from &#x27;./lib/auth.js&#x27;;
+import { getItems } from &#x27;./lib/items.js&#x27;;
+
+export const options = {
+  scenarios: {
+    shared_iterations: {
+      executor: &#x27;shared-iterations&#x27;,
+      exec: &#x27;runSharedIterations&#x27;,
+      vus: 2,
+      iterations: 6,
+      startTime: &#x27;0s&#x27;,
+      tags: { type: &#x27;loadtest&#x27; },
+    },
+    per_vu_iterations: {
+      executor: &#x27;per-vu-iterations&#x27;,
+      exec: &#x27;runPerVUIterations&#x27;,
+      vus: 2,
+      iterations: 3,
+      startTime: &#x27;1s&#x27;,
+    },
+    constant_vus: {
+      executor: &#x27;constant-vus&#x27;,
+      exec: &#x27;runConstantVUs&#x27;,
+      vus: 2,
+      duration: &#x27;5s&#x27;,
+      startTime: &#x27;2s&#x27;,
+    },
+    ramping_vus: {
+      executor: &#x27;ramping-vus&#x27;,
+      exec: &#x27;runRampingVUs&#x27;,
+      stages: [
+        { duration: &#x27;2s&#x27;, target: 5 },
+        { duration: &#x27;2s&#x27;, target: 0 },
+      ],
+      startTime: &#x27;3s&#x27;,
+    },
+    constant_arrival_rate: {
+      executor: &#x27;constant-arrival-rate&#x27;,
+      exec: &#x27;runConstantArrival&#x27;,
+      rate: 5,
+      timeUnit: &#x27;1s&#x27;,
+      duration: &#x27;5s&#x27;,
+      preAllocatedVUs: 4,
+      startTime: &#x27;4s&#x27;,
+    },
+    ramping_arrival_rate: {
+      executor: &#x27;ramping-arrival-rate&#x27;,
+      exec: &#x27;runRampingArrival&#x27;,
+      startRate: 1,
+      timeUnit: &#x27;1s&#x27;,
+      preAllocatedVUs: 2,
+      maxVUs: 10,
+      stages: [
+        { target: 4, duration: &#x27;2s&#x27; },
+        { target: 6, duration: &#x27;2s&#x27; },
+        { target: 0, duration: &#x27;1s&#x27; },
+      ],
+      startTime: &#x27;5s&#x27;,
+    }
+  },
+};
+
+const API_USERNAME = &#x27;user1&#x27;;
+const API_PASSWORD = &#x27;1234&#x27;;
+
+export function setup() {
+  const token = login(API_USERNAME, API_PASSWORD);
+  if (!token) throw new Error(&#x27;❌ Failed to login and retrieve token&#x27;);
+  return token;
+}
+
+export function runSharedIterations(token) {
+  const res = getItems(token);
+  check(res, { &#x27;[shared-iterations] got items&#x27;: (r) =&gt; r.status === &#x27;SUCCESS&#x27; });
+}
+
+export function runPerVUIterations(token) {
+  const res = getItems(token);
+  check(res, { &#x27;[per-vu-iterations] got items&#x27;: (r) =&gt; r.status === &#x27;SUCCESS&#x27; });
+}
+
+export function runConstantVUs(token) {
+  const res = getItems(token);
+  check(res, { &#x27;[constant-vus] got items&#x27;: (r) =&gt; r.status === &#x27;SUCCESS&#x27; });
+}
+
+export function runRampingVUs(token) {
+  const res = getItems(token);
+  check(res, { &#x27;[ramping-vus] got items&#x27;: (r) =&gt; r.status === &#x27;SUCCESS&#x27; });
+}
+
+export function runConstantArrival(token) {
+  const res = getItems(token);
+  check(res, { &#x27;[constant-arrival-rate] got items&#x27;: (r) =&gt; r.status === &#x27;SUCCESS&#x27; });
+}
+
+export function runRampingArrival(token) {
+  const res = getItems(token);
+  check(res, { &#x27;[ramping-arrival-rate] got items&#x27;: (r) =&gt; r.status === &#x27;SUCCESS&#x27; });
+}
+</code></pre></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
